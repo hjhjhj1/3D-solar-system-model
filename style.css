@@ -1,0 +1,143 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow: hidden;
+    background-color: #000;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#container {
+    width: 100vw;
+    height: 100vh;
+}
+
+#instructions {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255, 255, 255, 0.7);
+    background-color: rgba(0, 0, 0, 0.5);
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-size: 14px;
+    z-index: 10;
+    pointer-events: none;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#info-panel {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 400px;
+    max-width: 90vw;
+    background-color: rgba(10, 10, 30, 0.95);
+    border-radius: 15px;
+    box-shadow: 0 0 30px rgba(100, 150, 255, 0.3);
+    z-index: 100;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+#info-panel.hidden {
+    display: none;
+}
+
+.panel-header {
+    background: linear-gradient(135deg, #1a1a3a 0%, #2a2a5a 100%);
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.panel-header h2 {
+    color: #fff;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+#close-panel {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 28px;
+    cursor: pointer;
+    transition: color 0.2s ease;
+    padding: 0;
+    line-height: 1;
+}
+
+#close-panel:hover {
+    color: #fff;
+}
+
+.panel-content {
+    padding: 20px;
+}
+
+.info-item {
+    margin-bottom: 15px;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.info-item:last-child {
+    margin-bottom: 0;
+}
+
+.info-label {
+    color: rgba(255, 255, 255, 0.6);
+    font-weight: 500;
+    margin-right: 8px;
+    min-width: 120px;
+}
+
+#planet-name,
+#planet-diameter,
+#planet-distance,
+#planet-orbit,
+#planet-rotation,
+#planet-features {
+    color: #fff;
+    font-weight: 400;
+}
+
+#planet-features {
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+@media (max-width: 500px) {
+    #info-panel {
+        width: 90vw;
+        max-height: 80vh;
+        overflow-y: auto;
+    }
+    
+    .info-item {
+        flex-direction: column;
+    }
+    
+    .info-label {
+        margin-bottom: 5px;
+        min-width: auto;
+    }
+    
+    #instructions {
+        font-size: 12px;
+        padding: 8px 15px;
+        text-align: center;
+        width: 90vw;
+    }
+}
