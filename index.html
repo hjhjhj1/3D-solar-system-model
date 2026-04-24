@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>交互式3D太阳系模型</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="container"></div>
+    
+    <div id="info-panel" class="hidden">
+        <div class="panel-header">
+            <h2 id="planet-name"></h2>
+            <button id="close-panel">×</button>
+        </div>
+        <div class="panel-content">
+            <div class="info-item">
+                <span class="info-label">直径：</span>
+                <span id="planet-diameter"></span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">与太阳平均距离：</span>
+                <span id="planet-distance"></span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">公转周期：</span>
+                <span id="planet-orbit"></span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">自转周期：</span>
+                <span id="planet-rotation"></span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">表面特征：</span>
+                <span id="planet-features"></span>
+            </div>
+        </div>
+    </div>
+    
+    <div id="instructions">
+        <p>🖱️ 拖拽旋转视角 | 🔍 滚轮缩放 | 📌 点击行星查看详情</p>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
